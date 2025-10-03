@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tardanzas - Escuela 4184</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-card">
+            <div class="app-icon">
+                <img src="images/logo.png" alt="Logo Escuela 4184">
+            </div>
+            <h1 class="welcome-title">Sistema de Tardanzas</h1>
+            <p class="welcome-subtitle">Escuela N° 4184</p>
+
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon-large">📄</div>
+                <div class="upload-text">Importar Base de Datos</div>
+                <div class="upload-subtext">Selecciona el archivo Excel con los alumnos</div>
+            </div>
+            <input type="file" id="fileInputWelcome" accept=".xlsx,.xls,.xlsm">
+
+            <div id="welcomeMessage" class="message"></div>
+        </div>
+    </div>
+
+    <div class="main-container" id="mainContainer">
+        <div class="sidebar">
+            <div class="card header-card">
+                <div class="header-icon">
+                    <img src="images/logo.png" alt="Logo Escuela 4184">
+                </div>
+                <h1>Sistema de Tardanzas</h1>
+                <p>Escuela N° 4184</p>
+            </div>
+
+            <div class="card">
+                <div class="db-info">
+                    <div class="db-info-title">Base de Datos</div>
+                    <div class="db-info-value" id="dbFileName">-</div>
+                </div>
+                <button class="btn btn-danger" onclick="eliminarBaseDatos()">
+                    Eliminar Base de Datos
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="section-title">Estadísticas</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAlumnos">0</div>
+                        <div class="stat-label">Alumnos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalTardanzas">0</div>
+                        <div class="stat-label">Hoy</div>
+                    </div>
+                </div>
+
+                <div class="data-actions">
+                    <button class="action-btn" onclick="exportarDatos()">
+                        Exportar Datos
+                    </button>
+                    <button class="action-btn" onclick="document.getElementById('importFile').click()">
+                        Importar Datos
+                    </button>
+                    <input type="file" id="importFile" accept=".json" onchange="importarDatos(event)">
+                    <button class="action-btn" id="lista-hoy" onclick="descargarListaHoy()">
+                        Lista de Hoy
+                    </button>
+                    <button class="action-btn" onclick="limpiarTardanzas()">
+                        Limpiar Hoy
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="cambiarTab('hoy')">Tardanzas de Hoy</button>
+                <button class="tab" onclick="cambiarTab('historial')">Historial Completo</button>
+            </div>
+
+            <div class="card">
+                <div class="section-title">Registrar Tardanza</div>
+                
+                <div class="input-group">
+                    <label for="dni">DNI del Alumno</label>
+                    <input type="text" id="dni" placeholder="Ingrese el DNI sin puntos" maxlength="8" autofocus>
+                </div>
+
+                <button class="btn btn-primary" id="registrarBtn" onclick="registrarTardanza()">
+                    Registrar Tardanza
+                </button>
+
+                <div id="message" class="message"></div>
+            </div>
+
+            <div id="tab-hoy" class="tab-content active">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Tardanzas de Hoy</h2>
+                        <span class="badge" id="fechaBadge"></span>
+                    </div>
+                    <div class="list-container" id="listHoy">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📄</div>
+                            <p>No hay tardanzas registradas hoy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-historial" class="tab-content">
+                <div class="card">
+                    <div class="list-header">
+                        <h2>Historial de Tardanzas</h2>
+                    </div>
+                    
+                    <div class="history-filters">
+                        <div class="filter-group">
+                            <input type="text" id="searchDNI" placeholder="Buscar por DNI o nombre..." oninput="filtrarHistorial()">
+                        </div>
+                        <div class="filter-group">
+                            <input type="date" id="searchDate" onchange="filtrarHistorial()">
+                        </div>
+                        <button class="btn btn-secondary" onclick="limpiarFiltros()" style="width: auto; padding: 12px 20px;">
+                            Limpiar Filtros
+                        </button>
+                    </div>
+
+                    <div class="list-container" id="listHistorial">
+                        <div class="no-data-card">
+                            <h3>Historial Vacío</h3>
+                            <p>Las tardanzas registradas aparecerán aquí</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
